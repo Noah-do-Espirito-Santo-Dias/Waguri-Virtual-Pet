@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Waguri Virtual Pet",
+  "version": "1.4",
+  "permissions": ["storage"],
+  
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+
+  "action": {
+    "default_title": "Mostrar/Ocultar Waguri",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file://*/*"],
+      "js": [
+        "config.js",
+        "content/EventBus.js",
+        "content/PetState.js",
+        "content/PageObserver.js",
+        "content/PetUI.js",
+        "content/content.js"
+      ],
+      "css": ["content/content.css"],
+      "all_frames": false
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*", "config.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

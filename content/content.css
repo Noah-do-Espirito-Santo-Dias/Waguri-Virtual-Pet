@@ -1,0 +1,41 @@
+#waguri-context-menu {
+    position: fixed;
+    display: none;
+    z-index: 1000000;
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    padding: 4px;
+}
+
+#waguri-hide-btn {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: sans-serif;
+    font-size: 14px;
+    width: 100%;
+    text-align: left;
+}
+
+#waguri-hide-btn:hover {
+    background: #f0f0f0;
+}
+
+#waguri-pet-main {
+    display: flex;
+    align-items: flex-end;
+    line-height: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+    will-change: transform, top, left;
+    pointer-events: auto;
+}
+
+#waguri-pet-image {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
