@@ -44,9 +44,8 @@ header div {
 h1 {
   margin: 0;
   font:
-    400 18px/1.1 Georgia,
-    "Iowan Old Style",
-    serif;
+    400 18px/1.1 Arial,
+    sans-serif;
   letter-spacing: 0.02em;
 }
 header small {

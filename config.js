@@ -69,11 +69,33 @@ self.WAGURI_CONFIG = {
     pet: true,
     loader: true,
   },
-  loader: {
-    sprite: "assets/loader/waguri_loader.jpg",
-    color: "#d98aa3",
-    size: 36,
-    delay: 250,      // ms antes de aparecer (evita piscar em páginas rápidas)
+    loader: {
+    // Uma é sorteada a cada página. Aceita texto simples ou objeto com ajuste de enquadramento.
+    sprites: [
+      "assets/loader/waguri_1.jpg",
+      "assets/loader/waguri_2.jpg",
+      "assets/loader/waguri_3.jpg",
+      // { src: "assets/loader/waguri_3.png", zoom: 0.85, x: 0, y: 4 },
+    ],
+    size: 40,        // diâmetro da moldura, em px
+    delay: 250,      // ms antes de aparecer
     maxTime: 15000,  // trava de segurança
+
+    bar: {
+      height: 3,
+      colors: ["#f4c2d0", "#d98aa3", "#b9a3d9"],  // degradê da linha
+      track: "rgba(217, 138, 163, .16)",           // trilho atrás da linha
+      glow: "rgba(217, 138, 163, .6)",
+    },
+
+    frame: {
+      shape: "circle",                  // "circle" | "squircle" | "petal"
+      ring: 2,                          // espessura do aro, em px
+      ringColors: ["#f7c9d6", "#c9788f"],
+      gap: 2,                           // espaço entre o aro e a imagem
+      paper: "#faf6f1",                 // cor desse espaço e do fundo da moldura
+    },
+
+    petals: { count: 3, color: "#f4b6c8" },  // pétalas caindo; 0 desliga
   },
 };
