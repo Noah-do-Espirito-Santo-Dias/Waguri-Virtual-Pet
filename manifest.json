@@ -3,15 +3,10 @@
   "name": "Waguri Virtual Pet",
   "version": "1.4",
   "permissions": ["storage"],
-  
-  "icons": {
-    "16": "assets/icon16.png",
-    "48": "assets/icon48.png",
-    "128": "assets/icon128.png"
-  },
 
   "action": {
-    "default_title": "Mostrar/Ocultar Waguri",
+    "default_title": "Waguri",
+    "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "assets/icon16.png",
       "32": "assets/icon32.png",
@@ -20,16 +15,20 @@
     }
   },
 
-  "background": {
-    "service_worker": "background/service-worker.js",
-    "type": "module"
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'none'"
   },
 
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*", "file://*/*"],
+      "js": ["config.js", "shared/Settings.js", "content/Loader.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["http://*/*", "https://*/*", "file://*/*"],
       "js": [
-        "config.js",
         "content/EventBus.js",
         "content/PetState.js",
         "content/PageObserver.js",
@@ -43,8 +42,9 @@
 
   "web_accessible_resources": [
     {
-      "resources": ["assets/*", "config.js"],
-      "matches": ["<all_urls>"]
+      "resources": ["assets/*"],
+      "matches": ["<all_urls>"],
+      "use_dynamic_url": true
     }
   ]
 }

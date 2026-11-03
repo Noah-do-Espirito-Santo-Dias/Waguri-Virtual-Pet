@@ -60,7 +60,20 @@ self.WAGURI_CONFIG = {
     position: { bottom: "-1px", left: "20px" },
     zIndex: "999999",
   },
-  storageKeys: {
-    visible: "waguri_is_visible",
+    storageKeys: {
+    settings: "waguri_settings",
+    legacyVisible: "waguri_is_visible",
+  },
+  defaults: {
+    enabled: true,
+    pet: true,
+    loader: true,
+  },
+  loader: {
+    sprite: "assets/loader/waguri_loader.jpg",
+    color: "#d98aa3",
+    size: 36,
+    delay: 250,      // ms antes de aparecer (evita piscar em páginas rápidas)
+    maxTime: 15000,  // trava de segurança
   },
 };

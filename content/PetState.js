@@ -12,17 +12,33 @@ class WaguriPetState {
     this.blinkTimeout = null;
     this.popcornTimeout = null;
     this.unsubscribers = [];
+    this.active = false;
+    this.rafId = null;
+    this._lx = this._ly = this._lr = null;
   }
 
   init() {
     const CONFIG = self.WAGURI_CONFIG;
     this.x = parseInt(CONFIG.appearance.position.left) || 0;
-
-    this.recalculateGroundPosition();
     this.setupStateListeners();
-    this.startDanceTimer();
-    this.triggerBlink();
-    this.startPhysicsLoop();
+  }
+
+  setActive(on) {
+    if (on === this.active) return;
+    this.active = on;
+
+    if (on) {
+      if (this.currentState === "segurando") this.currentState = "parado";
+      this.recalculateGroundPosition();
+      this.startDanceTimer();
+      this.triggerBlink();
+      this.startPhysicsLoop();
+    } else {
+      clearTimeout(this.danceTimeout);
+      clearTimeout(this.blinkTimeout);
+      clearTimeout(this.popcornTimeout);
+      cancelAnimationFrame(this.rafId);
+    }
   }
 
   setupStateListeners() {
@@ -111,6 +127,7 @@ class WaguriPetState {
 
   startPhysicsLoop() {
     const loop = () => {
+      if (!this.active) return;
       const CONFIG = self.WAGURI_CONFIG;
 
       if (this.currentState === "caindo") {
@@ -163,18 +180,35 @@ class WaguriPetState {
         this.angularVelocity += gravityForce;
         this.angularVelocity *= CONFIG.drag.friction;
         this.rotationAngle += this.angularVelocity;
+
+        if (
+          Math.abs(this.angularVelocity) < 0.001 &&
+          Math.abs(this.rotationAngle) < 0.01
+        ) {
+          this.angularVelocity = 0;
+          this.rotationAngle = 0;
+        }
       } else {
         this.rotationAngle = 0;
         this.angularVelocity = 0;
       }
 
       this.notifyRender();
-      requestAnimationFrame(loop);
+      this.rafId = requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    this.rafId = requestAnimationFrame(loop);
   }
 
   notifyRender() {
+    if (
+      this.x === this._lx &&
+      this.y === this._ly &&
+      this.rotationAngle === this._lr
+    )
+      return;
+    this._lx = this.x;
+    this._ly = this.y;
+    this._lr = this.rotationAngle;
     self.WaguriEventBus.emit("render", {
       x: this.x,
       y: this.y,

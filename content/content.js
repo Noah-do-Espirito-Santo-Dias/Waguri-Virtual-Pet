@@ -1,28 +1,30 @@
 if (window !== window.top) {
-    throw new Error("Waguri: Bloqueando execução em iframe para evitar duplicação.");
+  throw new Error(
+    "Waguri: Bloqueando execução em iframe para evitar duplicação.",
+  );
 }
 
-function initPetSystem() {
-    const CONFIG = self.WAGURI_CONFIG;
+async function initPetSystem() {
+  const Settings = self.WaguriSettings;
+  let booted = false;
 
-    self.WaguriPetState.init();
-    self.WaguriPageObserver.init();
-    self.WaguriPetUI.init();
+  const apply = (settings) => {
+    const petOn = settings.enabled && settings.pet;
 
-    checkVisibility(CONFIG);
-}
+    if (petOn && !booted) {
+      booted = true;
+      self.WaguriPetState.init();
+      self.WaguriPageObserver.init();
+      self.WaguriPetUI.init();
+    }
+    if (!booted) return;
 
-async function checkVisibility(CONFIG) {
-    const key = CONFIG.storageKeys.visible;
-    const data = await chrome.storage.local.get(key);
-    
-    self.WaguriPetUI.updateDisplay(data[key] !== false);
-    
-    chrome.storage.onChanged.addListener((changes) => {
-        if (changes[key]) {
-            self.WaguriPetUI.updateDisplay(changes[key].newValue !== false);
-        }
-    });
+    self.WaguriPetUI.updateDisplay(petOn);
+    self.WaguriPetState.setActive(petOn);
+  };
+
+  apply(await Settings.get());
+  Settings.onChange(apply);
 }
 
 initPetSystem();

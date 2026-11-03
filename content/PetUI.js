@@ -122,10 +122,7 @@ class WaguriPetUI {
     this.container.addEventListener("contextmenu", (e) => {
       e.preventDefault();
       if (!chrome.runtime || !chrome.runtime.id) return;
-
-      if (confirm("Deseja ocultar a Waguri?")) {
-        chrome.storage.local.set({ [CONFIG.storageKeys.visible]: false });
-      }
+      self.WaguriSettings.set({ pet: false });
     });
 
     window.addEventListener("resize", () => state.recalculateGroundPosition());

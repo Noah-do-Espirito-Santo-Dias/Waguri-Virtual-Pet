@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../assets/icon48.png" alt="" width="28" height="28" />
+      <div>
+        <h1>Waguri</h1>
+        <small>Extensão</small>
+      </div>
+      <input
+        type="checkbox"
+        role="switch"
+        data-key="enabled"
+        aria-label="Extensão ativa"
+      />
+    </header>
+
+    <section class="opts">
+      <label class="row">
+        <span
+          ><strong>Pet</strong
+          ><small>Caminha pela página e reage ao que você faz</small></span
+        >
+        <input type="checkbox" role="switch" data-key="pet" />
+      </label>
+      <label class="row">
+        <span
+          ><strong>Tela de carregamento</strong
+          ><small>Barra discreta enquanto a página abre</small></span
+        >
+        <input type="checkbox" role="switch" data-key="loader" />
+      </label>
+    </section>
+
+    <footer id="ver"></footer>
+
+    <script src="../config.js"></script>
+    <script src="../shared/Settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

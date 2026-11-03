@@ -1,25 +1,33 @@
-import '../config.js';
+import "../config.js";
+import "../shared/Settings.js";
 
 const CONFIG = self.WAGURI_CONFIG;
+const Settings = self.WaguriSettings;
 
-function updateIconState(isVisible) {
-    const color = isVisible ? "#4CAF50" : "#F44336";
-    const text = isVisible ? "ON" : "OFF";
-    
-    chrome.action.setBadgeBackgroundColor({ color: color });
-    chrome.action.setBadgeText({ text: text });
+function paintBadge(isOn) {
+  chrome.action.setBadgeBackgroundColor({
+    color: isOn ? "#4CAF50" : "#F44336",
+  });
+  chrome.action.setBadgeText({ text: isOn ? "ON" : "OFF" });
 }
 
-chrome.runtime.onInstalled.addListener(() => {
-    chrome.storage.local.set({ [CONFIG.storageKeys.visible]: true });
-    updateIconState(true);
+async function migrateLegacy() {
+  const legacy = CONFIG.storageKeys.legacyVisible;
+  const data = await chrome.storage.local.get(legacy);
+  if (legacy in data) {
+    await Settings.set({ pet: data[legacy] !== false });
+    await chrome.storage.local.remove(legacy);
+  }
+}
+
+async function syncBadge() {
+  paintBadge((await Settings.get()).enabled);
+}
+
+chrome.runtime.onInstalled.addListener(async () => {
+  await migrateLegacy();
+  await syncBadge();
 });
 
-chrome.action.onClicked.addListener(async (tab) => {
-    const key = CONFIG.storageKeys.visible;
-    const data = await chrome.storage.local.get(key);
-    const newState = data[key] === false;
-    
-    await chrome.storage.local.set({ [key]: newState });
-    updateIconState(newState);
-});
+chrome.runtime.onStartup.addListener(syncBadge);
+Settings.onChange((s) => paintBadge(s.enabled));
